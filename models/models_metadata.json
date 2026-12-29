@@ -1,0 +1,109 @@
+{
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "models": [
+    {
+      "name": "MobileNetV2 Fine-Tuned",
+      "filename": "mobilenetv2_finetuned.h5",
+      "input_size": [
+        96,
+        96
+      ],
+      "preprocessing": "mobilenet_v2",
+      "test_accuracy": 0.8866999745368958,
+      "test_loss": 0.34602344036102295,
+      "parameters": 2423242,
+      "description": "ImageNet pre-trained MobileNetV2 (fixed [-1,1] scaling) with top 30 layers fine-tuned at lr=1e-5.",
+      "fe_accuracy": 0.8575000166893005,
+      "rank": 1
+    },
+    {
+      "name": "CNN Scratch + ImageDataGenerator",
+      "filename": "cnn_scratch_aug.h5",
+      "input_size": [
+        32,
+        32
+      ],
+      "preprocessing": "div255",
+      "test_accuracy": 0.8185999989509583,
+      "test_loss": 0.5667372941970825,
+      "parameters": 175018,
+      "description": "VGG-style custom CNN (175K params) trained from scratch with ImageDataGenerator augmentation.",
+      "rank": 2
+    },
+    {
+      "name": "CNN + Keras Aug Layers",
+      "filename": "cnn_keras_aug.h5",
+      "input_size": [
+        32,
+        32
+      ],
+      "preprocessing": "div255",
+      "test_accuracy": 0.7522000074386597,
+      "test_loss": 0.7660176753997803,
+      "parameters": 175018,
+      "description": "Custom CNN (175K params) with built-in Keras RandomFlip/Rotation/Zoom/Translation layers.",
+      "rank": 3
+    }
+  ],
+  "original_notebook_results": [
+    {
+      "Model": "LeNet-5",
+      "Architecture": "LeNet-5",
+      "Augmentation": "No",
+      "Transfer Learning": "No",
+      "Test Accuracy": 0.4337,
+      "Parameters": 62006
+    },
+    {
+      "Model": "CNN Scratch No Aug",
+      "Architecture": "Custom CNN",
+      "Augmentation": "No",
+      "Transfer Learning": "No",
+      "Test Accuracy": 0.7839,
+      "Parameters": 175018
+    },
+    {
+      "Model": "CNN Scratch + Aug",
+      "Architecture": "Custom CNN",
+      "Augmentation": "ImageDataGenerator",
+      "Transfer Learning": "No",
+      "Test Accuracy": 0.8484,
+      "Parameters": 175018
+    },
+    {
+      "Model": "CNN + Keras Aug Layers",
+      "Architecture": "Custom CNN",
+      "Augmentation": "Keras Layers",
+      "Transfer Learning": "No",
+      "Test Accuracy": 0.7864,
+      "Parameters": 175018
+    },
+    {
+      "Model": "MobileNetV2 Feature Extraction",
+      "Architecture": "MobileNetV2",
+      "Augmentation": "No",
+      "Transfer Learning": "Feature Extraction",
+      "Test Accuracy": 0.7808,
+      "Parameters": 2423242
+    },
+    {
+      "Model": "MobileNetV2 Fine-Tuned",
+      "Architecture": "MobileNetV2",
+      "Augmentation": "No",
+      "Transfer Learning": "Fine-Tuning",
+      "Test Accuracy": 0.8375,
+      "Parameters": 2423242
+    }
+  ]
+}

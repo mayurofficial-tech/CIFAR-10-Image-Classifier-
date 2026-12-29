@@ -14,7 +14,6 @@ CIFAR-10-Image-Classifier-/
 ├── work.ipynb                    # PR3 Project A notebook (all 6 tasks + plot & model saving)
 ├── DL_PR4A.html                  # Exported HTML report of the notebook
 ├── app.py                        # Streamlit web app (Upload + Camera + 3-Model Compare + Plots Gallery)
-├── train_and_export_models.py    # Clean script to train & export the best 3 models
 ├── requirements.txt              # Python dependencies (Streamlit Cloud ready)
 ├── README.md                     # Project documentation
 ├── plots/                        # All saved PNG visualisations (20 charts & grids)
@@ -72,7 +71,7 @@ CIFAR-10-Image-Classifier-/
 > **Audit Note:** Two bugs were discovered and fixed in the notebook's MobileNetV2 section:
 > - `x_Train_r = preprocess_input(x_train_r)` / `x_test_r - preprocess_input(x_test_r)` (variable typo & `-` operator, plus missing `* 255.0` scaling before `preprocess_input`).
 > - `base_model.layers[:30]` froze the *bottom* 30 layers instead of keeping only the *top* 30 unfrozen (`base_model.layers[:-30]`).
-> Both are fixed in `work.ipynb` and `train_and_export_models.py`!
+> Both are fixed in `work.ipynb` and reflected in the exported models in `models/`!
 
 ---
 
@@ -107,10 +106,7 @@ CIFAR-10-Image-Classifier-/
 # 2. Install dependencies
 pip install -r requirements.txt
 
-# 3. (Optional) Re-train & export the top 3 models
-python train_and_export_models.py
-
-# 4. Launch Streamlit app
+# 3. Launch Streamlit app
 streamlit run app.py
 ```
 

@@ -324,7 +324,7 @@ with st.sidebar:
                 f"Params: `{m['parameters']:,}`"
             )
     else:
-        st.warning("No exported `.h5` models found in `models/`. Run `train_and_export_models.py` first.")
+        st.warning("No exported `.h5` models found in `models/`. Run `work.ipynb` to export models.")
 
     st.divider()
     st.subheader("🏷️ 10 CIFAR-10 Classes")
@@ -475,7 +475,7 @@ elif page == "📊 Plots Gallery":
     st.caption(f"Showing **{len(shown)}** of **{len(available_plots)}** saved plots from `{PLOTS_DIR}`.")
 
     if not shown:
-        st.warning("No plots found in `plots/`. Run `train_and_export_models.py` to generate plots.")
+        st.warning("No plots found in `plots/`. Run `work.ipynb` to generate plots.")
     else:
         for i in range(0, len(shown), 2):
             cols = st.columns(2, gap="medium")

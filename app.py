@@ -229,6 +229,21 @@ def get_input_image(key_prefix: str, class_names: list[str]):
             pil_img = Image.open(camera_photo).convert("RGB")
     else:
         x_test, y_test = load_cifar10_test_samples()
+        idx_key = f"{key_prefix}_sample_idx"
+        num_key = f"{key_prefix}_num"
+        prev_cls_key = f"{key_prefix}_prev_cls_filter"
+
+        if idx_key not in st.session_state:
+            st.session_state[idx_key] = 3
+        if num_key not in st.session_state:
+            st.session_state[num_key] = st.session_state[idx_key]
+
+        def get_class_pool(selected_label: str):
+            if selected_label == "Any Class":
+                return np.arange(len(x_test))
+            cls_idx = class_names.index(selected_label.split(" ", 1)[1].lower())
+            return np.where(y_test == cls_idx)[0]
+
         c1, c2 = st.columns([2, 1])
         with c1:
             filter_class = st.selectbox(
@@ -236,29 +251,33 @@ def get_input_image(key_prefix: str, class_names: list[str]):
                 ["Any Class"] + [f"{CLASS_ICONS[c]} {c.title()}" for c in class_names],
                 key=f"{key_prefix}_cls_filter",
             )
+
+        # Auto-jump to a sample from the newly selected class
+        if st.session_state.get(prev_cls_key) != filter_class:
+            st.session_state[prev_cls_key] = filter_class
+            if filter_class != "Any Class":
+                pool = get_class_pool(filter_class)
+                new_idx = int(pool[0])
+                st.session_state[idx_key] = new_idx
+                st.session_state[num_key] = new_idx
+
         with c2:
             st.write("")
             st.write("")
             if st.button("🎲 Random Sample", key=f"{key_prefix}_rand"):
-                if filter_class == "Any Class":
-                    pool = np.arange(len(x_test))
-                else:
-                    cls_idx = class_names.index(filter_class.split(" ", 1)[1].lower())
-                    pool = np.where(y_test == cls_idx)[0]
-                st.session_state[f"{key_prefix}_sample_idx"] = int(np.random.choice(pool))
-
-        if f"{key_prefix}_sample_idx" not in st.session_state:
-            st.session_state[f"{key_prefix}_sample_idx"] = 3
+                pool = get_class_pool(filter_class)
+                new_idx = int(np.random.choice(pool))
+                st.session_state[idx_key] = new_idx
+                st.session_state[num_key] = new_idx
 
         sample_idx = st.number_input(
             "CIFAR-10 Test Image Index (0–9999):",
             min_value=0,
             max_value=len(x_test) - 1,
-            value=st.session_state[f"{key_prefix}_sample_idx"],
             step=1,
-            key=f"{key_prefix}_num",
+            key=num_key,
         )
-        st.session_state[f"{key_prefix}_sample_idx"] = int(sample_idx)
+        st.session_state[idx_key] = int(sample_idx)
         pil_img = Image.fromarray(x_test[int(sample_idx)])
         true_label = class_names[int(y_test[int(sample_idx)])]
 

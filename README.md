@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://youtu.be/arPJvPL5wTs"><b>🎥 &nbsp;WATCH VIDEO</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="PASTE_YOUR_LIVE_APP_LINK_HERE"><b>🚀 &nbsp;OPEN LIVE APP</b></a>
+  <a href="https://cifar10-image-classifier-by-mm.streamlit.app/"><b>🚀 &nbsp;OPEN LIVE APP</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="DL_PR4A.html"><b>📄 &nbsp;HTML REPORT</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
